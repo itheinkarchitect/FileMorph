@@ -1,5 +1,4 @@
 from reportlab.pdfgen import canvas
-
 from pathlib import Path
 
 def txt_to_pdf(input_file: Path, output_file: Path):

@@ -2,8 +2,6 @@ from aiogram.types import (InlineKeyboardButton, InlineKeyboardMarkup,
                             ReplyKeyboardMarkup, KeyboardButton)
 from aiogram.utils.keyboard import ReplyKeyboardBuilder, InlineKeyboardBuilder
 
-
-
 file_convertible = {
     "pdf": ["txt", "docx"],
     "docx": ["pdf", "txt"],
@@ -11,6 +9,7 @@ file_convertible = {
     "jpeg": ["png", "pdf"],
     "png": ["jpeg", "pdf"]
 }
+
 def create_file_format_keyboard(file_format):
     builder = InlineKeyboardBuilder()
     for format in file_convertible.get(file_format, []):

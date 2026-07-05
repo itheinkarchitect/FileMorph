@@ -1,6 +1,6 @@
 import asyncio
 
-from config import TOKEN
+from utils.config import TOKEN
 
 from aiogram import Bot, Dispatcher
 from bot.handlers import router
