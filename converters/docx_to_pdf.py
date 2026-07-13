@@ -1,16 +1,23 @@
 from docx import Document
+from reportlab.pdfgen import canvas
 from pathlib import Path
-from docx import FPDF
+
 
 def docx_to_pdf(input_file: Path, output_file: Path):
     doc = Document(input_file)
 
-    pdf = FPDF()
-    pdf.set_auto_page_break(auto=True, margin=15)
-    pdf.add_page()
+    c = canvas.Canvas(str(output_file))
+    c.setFont("Helvetica", 12)
 
-    for para in doc.paragraphs:
-        pdf.set_font("Arial", size=12)
-        pdf.multi_cell(0, 10, para.text)
+    y_position = 800
 
-    pdf.output(output_file)
+    for paragraph in doc.paragraphs:
+        c.drawString(100, y_position, paragraph.text)
+        y_position -= 15
+
+        if y_position < 50:
+            c.showPage()
+            c.setFont("Helvetica", 12)
+            y_position = 800
+
+    c.save()
